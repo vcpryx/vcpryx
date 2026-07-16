@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VCPRYX — Design. Build. Automate. Since 2010. 🎨</title>
+<meta name="description" content="VCPRYX is a playful, joyful digital studio — Graphic Design, Web Development, Python Automation and AI — crafting happy things since 2010.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF; --ink:#22223B; --muted:#6E6E80; --line:#EFEFF3;
+    --coral:#FF6B6B; --cobalt:#4D8DFF; --lime:#8AC926; --sun:#FFCA3A; --grape:#B084F5; --pink:#FF6FB5; --mint:#3EC9A7;
+    --mint-tint:#EFFBF6; --lav-tint:#F5F1FE; --peach-tint:#FFF5EC; --sky-tint:#EFF6FF;
+    --radius:20px; --maxw:1200px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;} }
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Nunito',sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  h1,h2,h3,h4{font-family:'Fredoka',sans-serif;margin:0;letter-spacing:-0.01em;}
+  .label{font-family:'Nunito';font-weight:800;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:2;}
+  section{position:relative;overflow:hidden;}
+  ::selection{background:var(--pink);color:#fff;}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;}
+
+  /* ---------- DOODLE BACKGROUND ---------- */
+  #doodles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;}
+  #doodles span{position:absolute;font-size:26px;opacity:.28;animation:doodleFloat linear infinite;}
+  @keyframes doodleFloat{0%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-40px) rotate(20deg);}100%{transform:translateY(0) rotate(0deg);}}
+
+  /* ---------- CUSTOM JELLY CURSOR ---------- */
+  @media (pointer:fine){ body,a,button,input,textarea,select{cursor:none;} }
+  #jelly{position:fixed;top:0;left:0;width:34px;height:34px;border-radius:50%;pointer-events:none;z-index:9999;
+    background:var(--coral);display:flex;align-items:center;justify-content:center;font-size:16px;
+    transition:background .2s ease,width .2s ease,height .2s ease;}
+  #jelly.big{width:56px;height:56px;background:var(--grape);}
+  @media (pointer:coarse){ #jelly{display:none;} }
+  .bounce-trail{position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);animation:trailPop .55s cubic-bezier(.2,.8,.3,1) forwards;}
+  @keyframes trailPop{ from{opacity:.8;transform:translate(-50%,-50%) scale(1.4);} to{opacity:0;transform:translate(-50%,-50%) scale(.1);} }
+  .burst-bit{position:fixed;pointer-events:none;z-index:9997;font-size:16px;}
+
+  /* ---------- MASCOT WIDGET ---------- */
+  #mascot-wrap{position:fixed;bottom:24px;right:24px;z-index:500;display:flex;flex-direction:column;align-items:flex-end;gap:10px;cursor:pointer;}
+  #bubble{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 16px;font-family:'Nunito';font-weight:700;font-size:.82rem;box-shadow:4px 4px 0 var(--ink);max-width:190px;text-align:center;}
+  #mascot{width:76px;height:76px;position:relative;animation:mascotBounce 2.6s ease-in-out infinite;}
+  @keyframes mascotBounce{0%,100%{transform:translateY(0) scaleX(1) scaleY(1);}45%{transform:translateY(-14px) scaleX(0.96) scaleY(1.06);}55%{transform:translateY(-14px) scaleX(0.96) scaleY(1.06);}75%{transform:translateY(0) scaleX(1.06) scaleY(.92);}}
+  #mascot-body{position:absolute;inset:0;background:var(--sun);border-radius:58% 42% 55% 45%/50% 48% 52% 50%;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);}
+  .eye{position:absolute;top:30px;width:14px;height:14px;background:#fff;border:2px solid var(--ink);border-radius:50%;overflow:hidden;}
+  .eye.l{left:18px;} .eye.r{right:18px;}
+  .pupil{position:absolute;top:3px;left:3px;width:6px;height:6px;background:var(--ink);border-radius:50%;transition:transform .1s ease;}
+  .eye.blink{animation:blink 4s ease-in-out infinite;}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1);}96%{transform:scaleY(.1);}}
+  #mascot-mouth{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:20px;height:10px;border-bottom:3px solid var(--ink);border-radius:0 0 20px 20px;}
+
+  /* ---------- NAV ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.86);backdrop-filter:blur(14px);border-bottom:3px solid var(--ink);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px;}
+  .logo{display:flex;align-items:baseline;gap:8px;font-family:'Fredoka';font-weight:700;font-size:1.4rem;color:var(--ink);}
+  .logo .est{font-family:'Nunito';font-size:.62rem;color:var(--grape);letter-spacing:.06em;font-weight:800;}
+  .daynight{display:flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:30px;padding:6px 14px;font-family:'Nunito';font-weight:800;font-size:.72rem;white-space:nowrap;background:#fff;box-shadow:3px 3px 0 var(--ink);}
+  nav ul{list-style:none;display:flex;gap:20px;margin:0;padding:0;}
+  nav a{font-size:.86rem;font-family:'Nunito';font-weight:700;color:var(--muted);position:relative;}
+  nav a:hover{color:var(--coral);}
+  .nav-cta{border:2.5px solid var(--ink);padding:9px 18px;border-radius:30px;color:var(--ink)!important;box-shadow:3px 3px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease;}
+  .nav-cta:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--sun);}
+  .menu-toggle{display:none;background:none;border:2px solid var(--ink);color:var(--ink);padding:9px 12px;font-family:'Nunito';font-weight:800;border-radius:20px;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{position:relative;font-family:'Nunito';font-weight:800;font-size:.9rem;padding:15px 28px;border-radius:40px;display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease;}
+  .btn:active{transform:scale(.92) rotate(-2deg);}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:5px 5px 0 var(--ink);}
+  .btn-primary:hover{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:8px 8px 0 var(--ink);}
+  .btn-ghost{background:#fff;color:var(--ink);box-shadow:5px 5px 0 var(--ink);}
+  .btn-ghost:hover{transform:translate(-3px,-3px) rotate(1deg);box-shadow:8px 8px 0 var(--cobalt);}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap;padding:18px 0;background:var(--sun);transform:rotate(-1deg) scale(1.03);}
+  .marquee-track{display:inline-block;animation:marquee 22s linear infinite;}
+  .marquee-track span{font-family:'Fredoka';font-weight:600;font-size:1.15rem;color:var(--ink);margin:0 28px;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* wavy divider */
+  .wavy{display:block;width:100%;height:60px;margin-bottom:-1px;}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100svh;display:flex;align-items:center;padding-top:120px;padding-bottom:60px;}
+  .hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;width:100%;}
+  .eyebrow{font-family:'Nunito';font-weight:800;font-size:.78rem;letter-spacing:.03em;margin-bottom:20px;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:20px;border:2.5px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink);}
+  .hero h1{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:700;line-height:1.1;}
+  .hero h1 span.w{display:inline-block;opacity:0;transform:scale(.6) rotate(-8deg) translateY(20px);animation:wordPop .7s cubic-bezier(.3,1.6,.5,1) forwards;}
+  @keyframes wordPop{to{opacity:1;transform:scale(1) rotate(0) translateY(0);}}
+  .hero h1 .hl{color:var(--coral);}
+  .hero h1 .hl2{color:var(--cobalt);}
+  .hero p.lede{margin-top:24px;font-size:1.12rem;color:var(--muted);max-width:540px;font-weight:600;}
+  .hero-ctas{display:flex;gap:18px;margin-top:36px;flex-wrap:wrap;}
+
+  .goo-wrap{position:relative;height:420px;}
+  .goo{filter:url(#goo);position:absolute;inset:0;}
+  .goo-c{position:absolute;border-radius:50%;animation:gooMove ease-in-out infinite;}
+  .goo-c.g1{width:180px;height:180px;background:var(--coral);top:20%;left:20%;animation-duration:9s;}
+  .goo-c.g2{width:150px;height:150px;background:var(--cobalt);top:40%;left:50%;animation-duration:11s;animation-delay:-2s;}
+  .goo-c.g3{width:130px;height:130px;background:var(--sun);top:15%;left:55%;animation-duration:8s;animation-delay:-4s;}
+  .goo-c.g4{width:120px;height:120px;background:var(--grape);top:55%;left:22%;animation-duration:12s;animation-delay:-1s;}
+  @keyframes gooMove{0%,100%{transform:translate(0,0) scale(1);}25%{transform:translate(40px,-20px) scale(1.1);}50%{transform:translate(-20px,30px) scale(.9);}75%{transform:translate(-40px,-24px) scale(1.05);}}
+  .goo-face{position:absolute;top:44%;left:42%;font-size:2.4rem;z-index:3;}
+
+  /* ---------- SECTION HEAD ---------- */
+  .sec-head{margin-bottom:56px;max-width:700px;}
+  .sec-head h2{font-size:clamp(1.9rem,3.3vw,2.7rem);font-weight:700;color:var(--ink);}
+  .sec-head p{margin-top:16px;color:var(--muted);font-size:1.06rem;font-weight:600;}
+  .sec-head em{opacity:.75;}
+  section.pad{padding:110px 0;}
+  .tint-mint{background:var(--mint-tint);} .tint-lav{background:var(--lav-tint);} .tint-peach{background:var(--peach-tint);} .tint-sky{background:var(--sky-tint);}
+
+  .reveal{opacity:0;transform:translateY(26px) scale(.92) rotate(-2deg);transition:opacity .7s cubic-bezier(.2,1.4,.4,1),transform .7s cubic-bezier(.2,1.4,.4,1);}
+  .reveal.in{opacity:1;transform:translateY(0) scale(1) rotate(0);}
+
+  /* ---------- FUN FACTS STRIP ---------- */
+  .facts-strip{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+  .fact{background:#fff;border:2.5px solid var(--ink);border-radius:30px;padding:12px 20px;font-family:'Nunito';font-weight:800;font-size:.88rem;box-shadow:3px 3px 0 var(--ink);display:flex;align-items:center;gap:8px;transition:transform .2s ease;}
+  .fact:hover{transform:translateY(-4px) rotate(-2deg);}
+
+  /* ---------- STATS ---------- */
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .stat-card{background:#fff;border:3px solid var(--ink);border-radius:var(--radius);padding:28px 20px;text-align:center;box-shadow:6px 6px 0 var(--line);transition:transform .25s cubic-bezier(.3,1.5,.4,1),box-shadow .25s ease;}
+  .stat-card:hover{transform:translate(-4px,-4px) rotate(-2deg);box-shadow:9px 9px 0 var(--sun);}
+  .stat-card .num{font-family:'Fredoka';font-size:2.3rem;font-weight:700;}
+  .stat-card .lbl{font-family:'Nunito';font-weight:800;font-size:.7rem;color:var(--muted);margin-top:8px;text-transform:uppercase;}
+  .stat-card .stars-mini{color:var(--sun);letter-spacing:2px;margin-top:4px;}
+
+  /* ---------- PHILOSOPHY ---------- */
+  .phil-text p{color:var(--muted);font-size:1.06rem;margin-bottom:18px;max-width:780px;font-weight:600;}
+
+  /* ---------- WHY US ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .why-card{background:#fff;border:3px solid var(--ink);border-radius:var(--radius);padding:28px 24px;transition:transform .25s cubic-bezier(.3,1.5,.4,1),box-shadow .25s ease;box-shadow:6px 6px 0 var(--line);}
+  .why-card:nth-child(odd):hover{transform:translate(-4px,-4px) rotate(-2deg);box-shadow:9px 9px 0 var(--lime);}
+  .why-card:nth-child(even):hover{transform:translate(-4px,-4px) rotate(2deg);box-shadow:9px 9px 0 var(--pink);}
+  .why-card .wi{font-size:1.8rem;margin-bottom:14px;}
+  .why-card h4{font-size:1.1rem;margin-bottom:8px;font-weight:700;}
+  .why-card p{font-size:.93rem;color:var(--muted);margin:0;font-weight:600;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .tilt{transform-style:preserve-3d;will-change:transform;}
+  .service-card{background:#fff;border:3px solid var(--ink);border-radius:var(--radius);padding:36px 32px;position:relative;box-shadow:7px 7px 0 var(--line);transition:box-shadow .25s ease;}
+  .service-card:hover{box-shadow:11px 11px 0 var(--coral);}
+  .s-icon{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:1.6rem;border:3px solid var(--ink);}
+  .s-icon.c1{background:var(--coral);} .s-icon.c2{background:var(--cobalt);} .s-icon.c3{background:var(--lime);} .s-icon.c4{background:var(--grape);}
+  .service-card h3{font-size:1.5rem;color:var(--ink);font-weight:700;margin-bottom:10px;}
+  .service-card .s-desc{color:var(--muted);font-size:.95rem;margin-bottom:18px;font-weight:600;}
+  .service-card ul{list-style:none;margin:0;padding:0;}
+  .service-card li{font-size:.93rem;color:var(--muted);padding:9px 0;border-top:2px dashed var(--line);position:relative;padding-left:24px;font-weight:600;}
+  .service-card li:first-child{border-top:none;}
+  .service-card li::before{content:'⭐';position:absolute;left:0;font-size:.7rem;top:10px;}
+
+  /* ---------- JOURNEY ---------- */
+  .journey{position:relative;padding-left:10px;}
+  .journey-line{position:absolute;left:58px;top:6px;bottom:6px;width:4px;background:repeating-linear-gradient(to bottom,var(--coral) 0 14px,var(--cobalt) 14px 28px,var(--lime) 28px 42px,var(--grape) 42px 56px);border-radius:4px;}
+  .j-item{display:grid;grid-template-columns:106px 1fr;gap:26px;padding:24px 0;}
+  .j-year{font-family:'Fredoka';font-size:1.05rem;color:var(--ink);font-weight:600;position:relative;}
+  .j-year::before{content:'🎈';position:absolute;left:-30px;top:-2px;font-size:1rem;}
+  .j-body h4{color:var(--ink);font-size:1.2rem;margin-bottom:8px;font-weight:700;}
+  .j-body p{color:var(--muted);margin:0;font-size:.97rem;max-width:580px;font-weight:600;}
+
+  /* ---------- HOW WE WORK ---------- */
+  .flex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .flex-card{border:3px solid var(--ink);background:#fff;border-radius:var(--radius);padding:30px 26px;box-shadow:6px 6px 0 var(--line);transition:transform .25s cubic-bezier(.3,1.5,.4,1),box-shadow .25s ease;}
+  .flex-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:8px 12px 0 var(--sun);}
+  .flex-card .fi{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;background:var(--sun);font-size:1.2rem;border:2.5px solid var(--ink);}
+  .flex-card h4{font-size:1.1rem;color:var(--ink);margin-bottom:10px;font-weight:700;}
+  .flex-card p{font-size:.93rem;color:var(--muted);margin:0;font-weight:600;}
+
+  /* ---------- ROADMAP ---------- */
+  .roadmap{position:relative;}
+  .roadmap-line{position:absolute;left:29px;top:10px;bottom:10px;width:4px;background:repeating-linear-gradient(to bottom,var(--ink) 0 8px,transparent 8px 16px);}
+  .rm-item{display:grid;grid-template-columns:60px 1fr;gap:26px;padding:26px 0;border-top:2px dashed var(--line);}
+  .rm-item:first-child{border-top:none;}
+  .rm-num{font-family:'Fredoka';font-size:1rem;color:#fff;background:var(--ink);width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;position:relative;z-index:2;border:3px solid var(--ink);}
+  .rm-body h4{color:var(--ink);font-size:1.2rem;margin-bottom:8px;font-weight:700;}
+  .rm-body p{color:var(--muted);margin:0;font-size:.97rem;max-width:580px;font-weight:600;}
+
+  /* ---------- RATINGS ---------- */
+  .rating-summary{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;background:#fff;border:3px solid var(--ink);border-radius:var(--radius);padding:34px;margin-bottom:40px;box-shadow:7px 7px 0 var(--sun);}
+  .rating-big{text-align:center;}
+  .rating-big .num{font-family:'Fredoka';font-size:3.4rem;font-weight:700;}
+  .rating-big .stars{color:var(--sun);font-size:1.3rem;letter-spacing:3px;margin:8px 0;}
+  .rating-big .count{font-family:'Nunito';font-weight:700;font-size:.8rem;color:var(--muted);}
+  .bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .bar-row span:first-child{font-family:'Nunito';font-weight:700;font-size:.78rem;width:50px;color:var(--muted);}
+  .bar-track{flex-grow:1;height:12px;background:var(--line);border-radius:8px;overflow:hidden;}
+  .bar-fill{height:100%;background:var(--sun);border-radius:8px;}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .testi-card{background:#fff;border:3px solid var(--ink);border-radius:var(--radius);padding:28px 26px;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--line);animation:bob 6s ease-in-out infinite;}
+  .testi-card:nth-child(2n){animation-delay:-2s;}
+  .testi-card:nth-child(3n){animation-delay:-4s;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-8px) rotate(1deg);}}
+  .stars{color:var(--sun);font-size:.9rem;margin-bottom:14px;letter-spacing:2px;}
+  .testi-card p{color:var(--ink);font-size:.96rem;flex-grow:1;margin:0 0 18px;line-height:1.6;font-weight:600;}
+  .testi-name{font-family:'Fredoka';font-weight:600;color:var(--ink);font-size:1rem;}
+  .testi-role{color:var(--muted);font-size:.78rem;margin-top:2px;font-weight:700;}
+
+  /* ---------- PRICING ---------- */
+  .price-toggle{display:inline-flex;border:3px solid var(--ink);border-radius:30px;overflow:hidden;margin-bottom:44px;box-shadow:4px 4px 0 var(--ink);}
+  .price-toggle button{font-family:'Nunito';font-weight:800;font-size:.85rem;padding:11px 24px;border:none;background:transparent;color:var(--ink);}
+  .price-toggle button.active{background:var(--ink);color:#fff;}
+  .pricing-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:22px;}
+  .plan-card{background:#fff;border:3px solid var(--ink);border-radius:var(--radius);padding:28px 26px;display:flex;flex-direction:column;position:relative;box-shadow:6px 6px 0 var(--line);transition:transform .25s cubic-bezier(.3,1.5,.4,1),box-shadow .25s ease;}
+  .plan-card:hover{transform:translate(-4px,-4px) rotate(-1deg);box-shadow:10px 10px 0 var(--cobalt);}
+  .plan-card.popular{box-shadow:6px 6px 0 var(--coral);}
+  .ribbon{position:absolute;top:-14px;right:20px;background:var(--coral);color:#fff;font-family:'Nunito';font-weight:800;font-size:.65rem;padding:5px 14px;border-radius:20px;border:2px solid var(--ink);}
+  .plan-tag{font-family:'Nunito';font-weight:800;font-size:.68rem;color:var(--muted);text-transform:uppercase;}
+  .plan-card h4{font-size:1.2rem;margin:12px 0 6px;color:var(--ink);font-weight:700;}
+  .plan-price{font-family:'Fredoka';font-size:1.9rem;font-weight:700;color:var(--ink);margin:10px 0;}
+  .plan-price .cur-unit{font-family:'Nunito';font-weight:700;font-size:.7rem;color:var(--muted);}
+  .plan-card ul{list-style:none;margin:8px 0 20px;padding:0;flex-grow:1;}
+  .plan-card li{font-size:.88rem;color:var(--muted);padding:7px 0 7px 20px;position:relative;font-weight:600;}
+  .plan-card li::before{content:'🍃';position:absolute;left:0;font-size:.7rem;top:6px;}
+  .plan-custom{font-family:'Nunito';font-weight:800;font-size:.74rem;color:var(--coral);border-top:2px dashed var(--line);padding-top:14px;margin-top:auto;}
+  .pricing-note{font-family:'Nunito';font-weight:700;font-size:.85rem;color:var(--muted);margin-top:30px;}
+
+  /* ---------- PAYMENTS ---------- */
+  .pay-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;}
+  .pay-card{border:3px solid var(--ink);border-radius:var(--radius);padding:24px 14px;text-align:center;background:#fff;box-shadow:5px 5px 0 var(--line);transition:transform .2s cubic-bezier(.3,1.5,.4,1),box-shadow .2s ease;}
+  .pay-card:hover{transform:translateY(-4px) rotate(-3deg);box-shadow:7px 9px 0 var(--lime);}
+  .pay-card .pi{font-family:'Fredoka';font-size:1.1rem;color:var(--ink);margin-bottom:8px;font-weight:600;}
+  .pay-card .ps{font-family:'Nunito';font-weight:700;font-size:.72rem;color:var(--muted);}
+
+  /* ---------- GAME ---------- */
+  .game-box{border:3px solid var(--ink);background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:7px 7px 0 var(--grape);}
+  .game-hud{display:flex;align-items:center;gap:28px;padding:18px 24px;border-bottom:3px solid var(--ink);font-size:.85rem;color:var(--muted);flex-wrap:wrap;font-weight:700;}
+  .game-hud b{color:var(--ink);}
+  .timerbar{flex-grow:1;min-width:120px;height:9px;background:var(--line);border-radius:8px;overflow:hidden;}
+  .timerbar-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--coral),var(--sun),var(--lime));transition:width 1s linear;}
+  .game-field{position:relative;height:360px;overflow:hidden;background:repeating-linear-gradient(45deg, #FAFAFA 0 26px, #fff 26px 52px);}
+  .game-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.98rem;text-align:center;padding:20px;font-weight:700;}
+  .dot{position:absolute;width:44px;height:44px;border-radius:50%;box-shadow:0 6px 14px rgba(0,0,0,.15);animation:dotpop .2s ease;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:18px;}
+  @media (pointer:fine){ .dot{cursor:none;} }
+  @keyframes dotpop{from{transform:scale(0);}to{transform:scale(1);}}
+  .float-score{position:absolute;font-family:'Fredoka';color:var(--ink);font-weight:600;font-size:.95rem;animation:floatUp .8s ease forwards;pointer-events:none;}
+  @keyframes floatUp{from{opacity:1;transform:translateY(0);}to{opacity:0;transform:translateY(-40px);}}
+
+  /* ---------- TERMS ---------- */
+  .accordion{border-top:2px solid var(--line);}
+  .acc-item{border-bottom:2px solid var(--line);}
+  .acc-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;background:none;border:none;width:100%;text-align:left;font-family:'Fredoka';font-size:1.05rem;color:var(--ink);font-weight:600;}
+  .acc-head .plus{font-family:'Nunito';font-weight:800;color:var(--coral);font-size:1.3rem;transition:transform .25s ease;flex-shrink:0;}
+  .acc-item.open .acc-head .plus{transform:rotate(45deg);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .acc-body p{color:var(--muted);font-size:.94rem;padding:0 4px 22px;margin:0;font-weight:600;}
+
+  /* ---------- QUERY ---------- */
+  .query-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;}
+  .query-info h3{color:var(--ink);font-size:1.7rem;margin-bottom:16px;font-weight:700;}
+  .query-info p{color:var(--muted);margin-bottom:28px;font-weight:600;}
+  .query-info a.mail{font-family:'Nunito';font-weight:800;color:var(--ink);border-bottom:3px solid var(--coral);padding-bottom:2px;}
+  form.query-form{display:grid;gap:18px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  label{font-family:'Nunito';font-weight:800;font-size:.74rem;color:var(--ink);text-transform:uppercase;display:block;margin-bottom:9px;}
+  input,select,textarea{width:100%;background:#fff;border:2.5px solid var(--line);color:var(--ink);padding:14px 15px;font-family:'Nunito';font-weight:600;font-size:.95rem;border-radius:14px;transition:border-color .2s ease,box-shadow .2s ease;}
+  input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:4px 4px 0 var(--sun);}
+  textarea{resize:vertical;min-height:120px;}
+  .form-status{font-family:'Nunito';font-weight:700;font-size:.82rem;color:var(--coral);min-height:20px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:3px solid var(--ink);padding:64px 0 30px;background:var(--ink);color:#fff;}
+  .foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:2px solid rgba(255,255,255,.15);}
+  .foot-cols h5{font-family:'Nunito';font-weight:800;font-size:.72rem;color:var(--sun);letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;}
+  .foot-cols p{color:rgba(255,255,255,.7);font-size:.9rem;margin:0;font-weight:600;}
+  .foot-cols ul{list-style:none;margin:0;padding:0;}
+  .foot-cols li{margin-bottom:10px;}
+  .foot-cols a{color:rgba(255,255,255,.7);font-size:.88rem;font-weight:600;transition:color .2s ease;}
+  .foot-cols a:hover{color:var(--sun);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:24px;}
+  .foot-bottom .fmark{font-family:'Fredoka';font-weight:700;font-size:1.15rem;color:#fff;}
+  .foot-legal{font-family:'Nunito';font-weight:700;font-size:.72rem;color:rgba(255,255,255,.6);}
+
+  @media (max-width:900px){
+    nav ul{display:none;}
+    .menu-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:1fr 1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .flex-grid{grid-template-columns:1fr 1fr;}
+    .rating-summary{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr 1fr;}
+    .pay-grid{grid-template-columns:repeat(2,1fr);}
+    .query-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .foot-cols{grid-template-columns:1fr 1fr;}
+    section.pad{padding:76px 0;}
+    .j-item{grid-template-columns:80px 1fr;}
+    .daynight{display:none;}
+    #mascot-wrap{display:none;}
+  }
+  @media (max-width:560px){
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .flex-grid{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .pay-grid{grid-template-columns:1fr 1fr;}
+    .foot-cols{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;">
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo"/></filter>
+</svg>
+
+<div id="doodles" aria-hidden="true"></div>
+<div id="jelly" aria-hidden="true"></div>
+
+<div id="mascot-wrap">
+  <div id="bubble">Hi! 👋 Checking the clock...</div>
+  <div id="mascot">
+    <div id="mascot-body"></div>
+    <div class="eye l blink"><div class="pupil" id="pupilL"></div></div>
+    <div class="eye r blink"><div class="pupil" id="pupilR"></div></div>
+    <div id="mascot-mouth"></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav-inner">
+    <div class="logo">VCPRYX <span class="est label">EST. 2010</span></div>
+    <nav>
+      <ul>
+        <li><a href="#services" data-emoji="🎨">Services</a></li>
+        <li><a href="#journey" data-emoji="📖">Our Story</a></li>
+        <li><a href="#roadmap" data-emoji="🗺️">Roadmap</a></li>
+        <li><a href="#ratings" data-emoji="⭐">Reviews</a></li>
+        <li><a href="#pricing" data-emoji="🏷️">Pricing</a></li>
+        <li><a href="#game" data-emoji="🎮">Play</a></li>
+      </ul>
+    </nav>
+    <div class="daynight" id="dayNight">☀️ <span id="dnText">Online</span> <span id="dnClock" style="opacity:.7;"></span></div>
+    <a href="#query" class="nav-cta" data-emoji="💌" style="font-family:'Nunito';font-weight:800;font-size:.82rem;">Send a Query</a>
+    <button class="menu-toggle label" aria-label="Toggle menu">MENU</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow reveal in">🎉 Est. 2010 — A Studio That Doesn't Take Itself Too Seriously</div>
+      <h1 class="reveal in">
+        <span class="w" style="animation-delay:.05s;">We</span>
+        <span class="w" style="animation-delay:.12s;">design,</span>
+        <span class="w hl" style="animation-delay:.19s;">build,</span>
+        <span class="w" style="animation-delay:.26s;">and</span>
+        <span class="w hl2" style="animation-delay:.33s;">automate</span><br>
+        <span class="w" style="animation-delay:.4s;">things</span>
+        <span class="w" style="animation-delay:.47s;">worth</span>
+        <span class="w" style="animation-delay:.54s;">smiling</span>
+        <span class="w" style="animation-delay:.6s;">about.</span>
+      </h1>
+      <p class="lede reveal in">Sixteen years in, VCPRYX is still a small, colourful studio doing big work — Graphic Design, Web Development, Python Automation, and AI — with a lot less seriousness than most agencies pretend to have.</p>
+      <div class="hero-ctas reveal in">
+        <a href="#pricing" class="btn btn-primary" data-emoji="🏷️">See Service Plans →</a>
+        <a href="#query" class="btn btn-ghost" data-emoji="💌">Say Hello</a>
+      </div>
+    </div>
+    <div class="goo-wrap reveal in">
+      <div class="goo">
+        <div class="goo-c g1"></div>
+        <div class="goo-c g2"></div>
+        <div class="goo-c g3"></div>
+        <div class="goo-c g4"></div>
+      </div>
+      <div class="goo-face">😄</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>GRAPHIC DESIGN</span><span>🎨</span><span>WEB DEVELOPMENT</span><span>💻</span><span>PYTHON AUTOMATION</span><span>🤖</span><span>AI SOLUTIONS</span><span>✨</span><span>SINCE 2010</span><span>🎈</span>
+    <span>GRAPHIC DESIGN</span><span>🎨</span><span>WEB DEVELOPMENT</span><span>💻</span><span>PYTHON AUTOMATION</span><span>🤖</span><span>AI SOLUTIONS</span><span>✨</span><span>SINCE 2010</span><span>🎈</span>
+  </div>
+</div>
+
+<!-- FUN FACTS -->
+<section class="pad tint-sky">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--cobalt);">🤓 Fun Facts</div>
+      <h2>A few silly (but true) numbers.</h2>
+      <p>The kind of details that don't make it onto a resume, but tell you a lot about how we actually work.</p>
+    </div>
+    <div class="facts-strip reveal">
+      <div class="fact">☕ 4,000+ cups of coffee consumed</div>
+      <div class="fact">🐛 1,800+ bugs squashed (for real, and in the game below)</div>
+      <div class="fact">🌍 Clients across 14+ countries</div>
+      <div class="fact">🖼️ 60+ logos redrawn at least 10 times each</div>
+      <div class="fact">🌙 3 all-nighters we're mildly proud of</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--cobalt);">📊 The Numbers</div>
+      <h2>Sixteen years, counted honestly.</h2>
+      <p>We'd rather show you real numbers than tell you we're the best. <em>(Figures below are studio estimates — happy to share specifics on a call.)</em></p>
+    </div>
+    <div class="stat-grid reveal">
+      <div class="stat-card"><div class="num" data-count="2010" data-format="year">0</div><div class="lbl">Founded</div></div>
+      <div class="stat-card"><div class="num" data-count="240" data-suffix="+">0</div><div class="lbl">Projects Completed</div></div>
+      <div class="stat-card"><div class="num" data-count="12">0</div><div class="lbl">Projects In Progress Right Now</div></div>
+      <div class="stat-card"><div class="num" data-count="49" data-decimal="1">0</div><div class="stars-mini">★★★★★</div><div class="lbl">Average Client Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="pad tint-mint">
+  <div class="wrap">
+    <div class="phil-text reveal">
+      <div class="eyebrow" style="color:var(--lime);">💭 The Philosophy</div>
+      <h2 style="margin-bottom:20px;">We treat software like a craft, not a commodity.</h2>
+      <p>VCPRYX began in 2010 as a two-person design outfit, hand-finishing logos and print layouts for shops that wanted to look like they meant business. There was no funding round, no rebrand every year — just clients who came back, and a studio that grew only as fast as its standards allowed.</p>
+      <p>Over the years the same instincts that shaped a wordmark got pointed at code — first websites, then the scripts that quietly automate the parts of a business no one enjoys doing twice, and eventually the AI tools that now sit alongside both. Four disciplines, one set of principles, and a genuinely large shared sense of humour about how seriously "corporate" agencies take themselves.</p>
+      <p>We keep engagements few and attention high. Every deliverable is signed off by senior hands, never quietly handed down a chain of juniors you'll never speak to. If that sounds slower than a big agency — it is, on purpose. And yes, someone here really does keep a small rubber duck on their desk for debugging.</p>
+      <p style="font-weight:800;color:var(--ink);">— Vatsal Chavda, Founder, VCPRYX</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--coral);">🙌 Why VCPRYX</div>
+      <h2>What actually makes us different.</h2>
+      <p>Not marketing lines — the specific habits that shape every project we take on.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card"><div class="wi">🖐️</div><h4>Hands-On, Always</h4><p>No account managers relaying messages. The person replying to your email is the person doing the work.</p></div>
+      <div class="why-card"><div class="wi">🧾</div><h4>Written Before Started</h4><p>Every quote, timeline, and revision count is agreed in writing before a single hour is billed.</p></div>
+      <div class="why-card"><div class="wi">🧩</div><h4>Disciplines That Talk</h4><p>Design, dev, automation, and AI aren't separate departments here — they're one conversation.</p></div>
+      <div class="why-card"><div class="wi">🌍</div><h4>Genuinely Remote-First</h4><p>Clients across continents, time zones treated as a scheduling detail, not an obstacle.</p></div>
+      <div class="why-card"><div class="wi">💳</div><h4>Payment On Your Terms</h4><p>PayPal, bank transfer, UPI, cash, or something else entirely — we'll figure it out together.</p></div>
+      <div class="why-card"><div class="wi">🔁</div><h4>Built To Be Revisited</h4><p>Every deliverable is documented well enough that another developer — or future us — can pick it up years later.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="pad tint-lav" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--grape);">🛠️ What We Do</div>
+      <h2>Four disciplines. One studio.</h2>
+      <p>Each service below stands on its own — most clients end up commissioning two or three at once, because the disciplines were built to work together.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card tilt reveal" data-emoji="🎨">
+        <div class="s-icon c1">🎨</div>
+        <h3>Graphic Design</h3>
+        <p class="s-desc">Identity work built to survive being seen everywhere — from a business card to a billboard.</p>
+        <ul><li>Logo & Brand Identity</li><li>Social Media Creative Systems</li><li>Packaging & Print Collateral</li><li>UI/UX & Product Mockups</li><li>Brand Guideline Documents</li></ul>
+      </div>
+      <div class="service-card tilt reveal" data-emoji="💻">
+        <div class="s-icon c2">💻</div>
+        <h3>Web Development</h3>
+        <p class="s-desc">Sites and applications built to be fast on day one, and easy to extend on day five hundred.</p>
+        <ul><li>Landing & Marketing Pages</li><li>Full Business Websites</li><li>E-commerce Platforms</li><li>Custom Web Applications</li><li>Ongoing CMS & Maintenance</li></ul>
+      </div>
+      <div class="service-card tilt reveal" data-emoji="🤖">
+        <div class="s-icon c3">🤖</div>
+        <h3>Python Automation</h3>
+        <p class="s-desc">The repetitive parts of your business, handled quietly in the background from now on.</p>
+        <ul><li>Workflow & Task Automation</li><li>Web Scraping & Data Pipelines</li><li>Invoice & Report Generators</li><li>Third-Party API Integrations</li><li>Internal Tooling & Dashboards</li></ul>
+      </div>
+      <div class="service-card tilt reveal" data-emoji="✨">
+        <div class="s-icon c4">✨</div>
+        <h3>AI Solutions</h3>
+        <p class="s-desc">Practical AI, wired directly into the tools your team is already using every day.</p>
+        <ul><li>Custom Chatbots & Assistants</li><li>AI Content & Image Generation</li><li>Intelligent Process Automation</li><li>Model & API Integrations</li><li>Data Analysis & Insight Reports</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="pad" id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--pink);">📖 Our Story</div>
+      <h2>A studio that grew up one project at a time.</h2>
+      <p>Sixteen years, told the way we'd tell it over coffee — no funding milestones, just the moments that actually changed how we work.</p>
+    </div>
+    <div class="journey reveal">
+      <div class="journey-line" aria-hidden="true"></div>
+      <div class="j-item"><div class="j-year label">2010</div><div class="j-body"><h4>Founded on a kitchen table by Vatsal Chavda</h4><p>Vatsal Chavda opens VCPRYX as a two-person design studio, drawing logos and print layouts for neighborhood shops, one hand-delivered proof at a time.</p></div></div>
+      <div class="j-item"><div class="j-year label">2012</div><div class="j-body"><h4>The first retainer client</h4><p>A local retailer signs on for ongoing design work — our first taste of a long partnership instead of a one-off job.</p></div></div>
+      <div class="j-item"><div class="j-year label">2014</div><div class="j-body"><h4>Web development begins</h4><p>Clients started asking where their new logo would "live" online. We taught ourselves to build it, one tag at a time.</p></div></div>
+      <div class="j-item"><div class="j-year label">2016</div><div class="j-body"><h4>First team hire</h4><p>The two-person kitchen-table studio became three, then five — still small enough that everyone knows every client by name.</p></div></div>
+      <div class="j-item"><div class="j-year label">2017</div><div class="j-body"><h4>The first automation script</h4><p>A client was retyping the same spreadsheet every Monday morning. A script did it in four seconds flat. Automation became permanent that same week.</p></div></div>
+      <div class="j-item"><div class="j-year label">2019</div><div class="j-body"><h4>Going fully remote</h4><p>We stopped requiring clients to share our city, or even our continent. Time zones became a scheduling detail, not a barrier.</p></div></div>
+      <div class="j-item"><div class="j-year label">2020</div><div class="j-body"><h4>The office coffee machine gets a name</h4><p>Small studio, small joys. "Gerald" the espresso machine has since appeared in at least three client video calls.</p></div></div>
+      <div class="j-item"><div class="j-year label">2022</div><div class="j-body"><h4>AI enters the toolkit</h4><p>Chatbots, generative tools, and model integrations moved from "experimental" to a standing part of what we ship.</p></div></div>
+      <div class="j-item"><div class="j-year label">2026</div><div class="j-body"><h4>Today</h4><p>Sixteen years in, four disciplines strong, over 240 projects shipped — and still personally answering the support inbox every morning.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="pad tint-peach" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--sun);">🤝 How We Work</div>
+      <h2>Built to fit your process, not the other way round.</h2>
+      <p>We adapt to how you like to work, not the reverse. Here's what stays flexible on every single project.</p>
+    </div>
+    <div class="flex-grid reveal">
+      <div class="flex-card"><div class="fi">⇄</div><h4>Flexible Engagement</h4><p>Fixed-price project, hourly work, or a monthly retainer — choose whichever model fits how you already buy services.</p></div>
+      <div class="flex-card"><div class="fi">💰</div><h4>Flexible Payments</h4><p>Pay in full, split across milestones, or monthly for retainers. Several payment methods accepted, always confirmed in writing.</p></div>
+      <div class="flex-card"><div class="fi">📞</div><h4>Direct Communication</h4><p>Email, call, or chat — no account managers standing between you and the person doing the work.</p></div>
+      <div class="flex-card"><div class="fi">🔁</div><h4>Iterative Revisions</h4><p>Every plan includes revision rounds. We check in at each stage rather than disappearing until it's "done."</p></div>
+      <div class="flex-card"><div class="fi">🌐</div><h4>Remote-First</h4><p>We work across time zones and have shipped projects for clients we've never met in person — and that's perfectly fine.</p></div>
+      <div class="flex-card"><div class="fi">📋</div><h4>Transparent Scope</h4><p>Every quote is written down before work starts. No hidden line items, no invoice surprises later.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="pad" id="roadmap">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--coral);">🗺️ Project Roadmap</div>
+      <h2>From first call to ongoing support.</h2>
+      <p>The same seven stages, whether it's a single logo or a full web-plus-automation build.</p>
+    </div>
+    <div class="roadmap reveal">
+      <div class="roadmap-line" aria-hidden="true"></div>
+      <div class="rm-item"><div class="rm-num">01</div><div class="rm-body"><h4>Discovery Call</h4><p>We talk through what you need, your timeline, and your budget — no obligation, no charge.</p></div></div>
+      <div class="rm-item"><div class="rm-num">02</div><div class="rm-body"><h4>Proposal & Quote</h4><p>A written scope of work and a fixed quote, shown in both USD and INR, before anything starts.</p></div></div>
+      <div class="rm-item"><div class="rm-num">03</div><div class="rm-body"><h4>Design & Prototype</h4><p>First drafts, wireframes, or mockups — something concrete for you to react to early on.</p></div></div>
+      <div class="rm-item"><div class="rm-num">04</div><div class="rm-body"><h4>Development & Build</h4><p>The approved direction gets built out — code, automation scripts, or production-ready assets.</p></div></div>
+      <div class="rm-item"><div class="rm-num">05</div><div class="rm-body"><h4>Testing & Revisions</h4><p>We test across devices and environments, then run your included revision rounds until it's right.</p></div></div>
+      <div class="rm-item"><div class="rm-num">06</div><div class="rm-body"><h4>Deployment & Launch</h4><p>Your site goes live, your script moves into production, or your files are delivered final.</p></div></div>
+      <div class="rm-item"><div class="rm-num">07</div><div class="rm-body"><h4>Support & Maintenance</h4><p>A post-launch support window is included, with optional ongoing retainers for anything bigger.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RATINGS / TESTIMONIALS -->
+<section class="pad tint-mint" id="ratings">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--pink);">💬 Client Words</div>
+      <h2>What it's like working with us.</h2>
+      <p><em>Rating and quotes shown below are sample figures for layout — swap in your real client feedback before launch.</em></p>
+    </div>
+    <div class="rating-summary reveal">
+      <div class="rating-big">
+        <div class="num">4.9</div>
+        <div class="stars">★★★★★</div>
+        <div class="count">Based on 128 client reviews</div>
+      </div>
+      <div>
+        <div class="bar-row"><span>5 stars</span><div class="bar-track"><div class="bar-fill" style="width:88%;"></div></div><span class="label" style="width:36px;font-size:.72rem;color:var(--muted);">88%</span></div>
+        <div class="bar-row"><span>4 stars</span><div class="bar-track"><div class="bar-fill" style="width:9%;"></div></div><span class="label" style="width:36px;font-size:.72rem;color:var(--muted);">9%</span></div>
+        <div class="bar-row"><span>3 stars</span><div class="bar-track"><div class="bar-fill" style="width:2%;"></div></div><span class="label" style="width:36px;font-size:.72rem;color:var(--muted);">2%</span></div>
+        <div class="bar-row"><span>2 stars</span><div class="bar-track"><div class="bar-fill" style="width:1%;"></div></div><span class="label" style="width:36px;font-size:.72rem;color:var(--muted);">1%</span></div>
+        <div class="bar-row"><span>1 star</span><div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div><span class="label" style="width:36px;font-size:.72rem;color:var(--muted);">0%</span></div>
+      </div>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card"><div class="stars label">★★★★★</div><p>"They rebuilt our site and automated the report we used to lose every Friday to. That alone paid for the project within a month."</p><div class="testi-name">Ananya R.</div><div class="testi-role">Boutique Owner, Ahmedabad</div></div>
+      <div class="testi-card"><div class="stars label">★★★★★</div><p>"We needed a chatbot that didn't feel like a chatbot. VCPRYX tuned it until it genuinely sounded like us."</p><div class="testi-name">Marcus T.</div><div class="testi-role">Startup Founder, Austin</div></div>
+      <div class="testi-card"><div class="stars label">★★★★★</div><p>"A script that used to eat three hours of our day now runs itself before anyone's had coffee. Simple as that."</p><div class="testi-name">Priya D.</div><div class="testi-role">Operations Manager, Mumbai</div></div>
+      <div class="testi-card"><div class="stars label">★★★★★</div><p>"Our store went from a spreadsheet to a proper e-commerce site in three weeks, on budget, with zero surprises."</p><div class="testi-name">James O.</div><div class="testi-role">E-commerce Owner, London</div></div>
+      <div class="testi-card"><div class="stars label">★★★★★</div><p>"The brand kit finally made us look like the agency we actually are. Clients noticed within the week."</p><div class="testi-name">Rehan K.</div><div class="testi-role">Agency Director, Delhi</div></div>
+      <div class="testi-card"><div class="stars label">★★★★★</div><p>"What stood out was how flexible they were with payments and timelines. Working with them felt genuinely easy."</p><div class="testi-name">Sofia M.</div><div class="testi-role">Independent Consultant, Toronto</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pad" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--cobalt);">🏷️ Service Plans</div>
+      <h2>Ten starting plans — every one bespoke.</h2>
+      <p>Prices below are starting points for a typical scope. Toggle currency, and tell us if your project needs more — every plan can be scaled up, down, or combined.</p>
+    </div>
+    <div class="price-toggle reveal" role="group" aria-label="Currency toggle">
+      <button type="button" class="active" data-cur="usd">USD $</button>
+      <button type="button" data-cur="inr">INR ₹</button>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="plan-card"><span class="plan-tag">Design</span><h4>Starter Brand Kit</h4><div class="plan-price"><span class="usd">$149</span><span class="inr" style="display:none;">₹12,500</span></div><ul><li>Logo — 2 concepts</li><li>Color palette</li><li>Basic style guide</li><li>2 revision rounds</li></ul><div class="plan-custom">+ Customization available</div></div>
+      <div class="plan-card"><span class="plan-tag">Design</span><h4>Complete Brand Identity</h4><div class="plan-price"><span class="usd">$349</span><span class="inr" style="display:none;">₹29,000</span></div><ul><li>Full logo suite</li><li>Brand style guide</li><li>Social media templates</li><li>Business stationery</li><li>4 revision rounds</li></ul><div class="plan-custom">+ Customization available</div></div>
+      <div class="plan-card"><span class="plan-tag">Web</span><h4>Single Page Website</h4><div class="plan-price"><span class="usd">$299</span><span class="inr" style="display:none;">₹25,000</span></div><ul><li>Responsive 1-page site</li><li>Contact form</li><li>Basic on-page SEO</li><li>~1 week delivery</li></ul><div class="plan-custom">+ Customization available</div></div>
+      <div class="plan-card popular"><span class="ribbon">Most Popular</span><span class="plan-tag">Web</span><h4>Business Website</h4><div class="plan-price"><span class="usd">$599</span><span class="inr" style="display:none;">₹49,999</span></div><ul><li>Up to 5 pages</li><li>CMS-ready structure</li><li>Contact & inquiry forms</li><li>SEO setup</li></ul><div class="plan-custom">+ Customization available</div></div>
+      <div class="plan-card"><span class="plan-tag">Web</span><h4>E-commerce Store</h4><div class="plan-price"><span class="usd">$1,199</span><span class="inr" style="display:none;">₹99,999</span></div><ul><li>Product catalog</li><li>Cart & checkout</li><li>Payment gateway setup</li><li>Admin dashboard</li></ul><div class="plan-custom">+ Customization available</div></div>
+      <div class="plan-card"><span class="plan-tag">Web</span><h4>Custom Web App</h4><div class="plan-price"><span class="usd">From $1,999</span><span class="inr" style="display:none;">From ₹1,65,000</span></div><ul><li>Tailored features</li><li>Database & user accounts</li><li>Scoped after discovery call</li></ul><div class="plan-custom">+ Customization available</div></div>
+      <div class="plan-card"><span class="plan-tag">Automation</span><h4>Starter Script</h4><div class="plan-price"><span class="usd">$199</span><span class="inr" style="display:none;">₹16,999</span></div><ul><li>Single-task automation</li><li>Basic error handling</li><li>Setup documentation</li></ul><div class="plan-custom">+ Customization available</div></div>
+      <div class="plan-card"><span class="plan-tag">Automation</span><h4>Advanced Workflow</h4><div class="plan-price"><span class="usd">$599</span><span class="inr" style="display:none;">₹49,999</span></div><ul><li>Multi-step automation</li><li>API integrations</li><li>Scheduled runs</li><li>Simple dashboard</li></ul><div class="plan-custom">+ Customization available</div></div>
+      <div class="plan-card"><span class="plan-tag">AI</span><h4>Smart AI Integration</h4><div class="plan-price"><span class="usd">$499</span><span class="inr" style="display:none;">₹41,999</span></div><ul><li>Chatbot or AI feature</li><li>Prompt tuning</li><li>Testing & handover</li></ul><div class="plan-custom">+ Customization available</div></div>
+      <div class="plan-card"><span class="plan-tag">Retainer</span><h4>All-In Retainer</h4><div class="plan-price"><span class="usd">$1,499<span class="cur-unit">/mo</span></span><span class="inr" style="display:none;">₹1,24,999<span class="cur-unit">/mo</span></span></div><ul><li>Ongoing design + dev support</li><li>Automation & AI included</li><li>Priority turnaround</li></ul><div class="plan-custom">+ Customization available</div></div>
+    </div>
+    <p class="pricing-note reveal">All prices are starting estimates for a typical scope and exclude third-party costs (domains, hosting, paid plugins, ad spend). Every plan above can be scoped up, down, or mixed with another — write in and we'll send a fixed quote.</p>
+  </div>
+</section>
+
+<!-- PAYMENTS -->
+<section class="pad tint-peach">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow" style="color:var(--lime);">💳 Payment Methods</div><h2>Pay however works best for you.</h2></div>
+    <div class="pay-grid reveal">
+      <div class="pay-card"><div class="pi">PayPal</div><div class="ps label">Invoice</div></div>
+      <div class="pay-card"><div class="pi">Bank</div><div class="ps label">Wire Transfer</div></div>
+      <div class="pay-card"><div class="pi">UPI</div><div class="ps label">India Only</div></div>
+      <div class="pay-card"><div class="pi">Cash</div><div class="ps label">In Person</div></div>
+      <div class="pay-card"><div class="pi">Other</div><div class="ps label">Discuss</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GAME -->
+<section class="pad tint-lav" id="game">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--grape);">🎮 Take A Break</div>
+      <h2>Catch The Color — a tiny, joyful game.</h2>
+      <p>Colorful dots pop up across the field. Click them before they fade — chain quick clicks for a streak bonus. Twenty seconds on the clock.</p>
+    </div>
+    <div class="game-box reveal">
+      <div class="game-hud label">
+        <span>SCORE: <b id="gScore">0</b></span>
+        <span>STREAK: <b id="gStreak">0</b></span>
+        <div class="timerbar"><div class="timerbar-fill" id="gBar"></div></div>
+        <button id="gStart" class="btn btn-primary" type="button" data-emoji="🎮">Start Game</button>
+      </div>
+      <div class="game-field" id="gField">
+        <div class="game-msg" id="gMsg">Press "Start Game" — colorful dots will pop up, click to catch them.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMS -->
+<section class="pad" id="terms">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="eyebrow" style="color:var(--coral);">📜 Terms & Conditions</div><h2>The short version, in plain writing.</h2><p>Full terms are confirmed in writing with every quote. Here's the summary.</p></div>
+    <div class="accordion reveal">
+      <div class="acc-item"><button class="acc-head">Payment Terms<span class="plus label">+</span></button><div class="acc-body"><p>Most projects require 50% upfront and 50% on delivery. Larger builds are split across milestones. Retainers are billed monthly, in advance.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Revisions Policy<span class="plus label">+</span></button><div class="acc-body"><p>Each plan includes a set number of revision rounds, listed on the plan itself. Additional rounds are billed at an hourly rate, agreed beforehand.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Project Timeline<span class="plus label">+</span></button><div class="acc-body"><p>Delivery timelines are confirmed in the written proposal. Delays caused by late feedback or missing content on the client's side may shift the delivery date.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Ownership & IP<span class="plus label">+</span></button><div class="acc-body"><p>Full ownership of final deliverables transfers to the client on receipt of final payment. Source files are provided on request where applicable.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Confidentiality<span class="plus label">+</span></button><div class="acc-body"><p>Any business or technical information shared with us is kept confidential and is not shared with third parties without written consent.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Cancellations & Refunds<span class="plus label">+</span></button><div class="acc-body"><p>Work completed up to the point of cancellation is billable. Deposits already paid for work not yet started may be refunded at our discretion, minus any costs incurred.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Third-Party Costs<span class="plus label">+</span></button><div class="acc-body"><p>Domains, hosting, licensed fonts, stock assets, paid APIs, and similar costs are billed separately and quoted before purchase.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Support Window<span class="plus label">+</span></button><div class="acc-body"><p>Each delivered project includes a fixed bug-fix support window post-launch. Ongoing support beyond that is available as a retainer or on request.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Live Availability<span class="plus label">+</span></button><div class="acc-body"><p>The little status badge in the navigation and the bouncy mascot in the corner reflect real studio hours (IST). Outside those hours, queries are still received and answered the next working morning.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Copyright<span class="plus label">+</span></button><div class="acc-body"><p>All designs, code, illustrations, and written content on this website are the property of VCPRYX and protected under applicable copyright law. Reproduction without written permission is prohibited.</p></div></div>
+      <div class="acc-item"><button class="acc-head">Everything Else<span class="plus label">+</span></button><div class="acc-body"><p>Anything not covered above is simply a conversation away — write to us and we'll confirm it in writing before work continues.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUERY -->
+<section class="pad tint-peach" id="query">
+  <div class="wrap">
+    <div class="query-grid">
+      <div class="query-info reveal">
+        <div class="eyebrow" style="color:var(--pink);">💌 Get In Touch</div>
+        <h3>Tell us what you're building.</h3>
+        <p>Send a query with a few lines about your project, or email us directly — we reply to every message, usually within a working day.</p>
+        <a class="mail" href="mailto:support.vcpryx@gmail.com" data-emoji="💌">support.vcpryx@gmail.com</a>
+      </div>
+      <form class="query-form reveal" id="queryForm">
+        <div class="form-row">
+          <div><label for="q-name">Name</label><input type="text" id="q-name" name="name" required></div>
+          <div><label for="q-email">Email</label><input type="email" id="q-email" name="email" required></div>
+        </div>
+        <div><label for="q-service">Service Interested In</label>
+          <select id="q-service" name="service">
+            <option>Graphic Design</option><option>Web Development</option><option>Python Automation</option><option>AI Solutions</option><option>Not sure yet — let's discuss</option>
+          </select>
+        </div>
+        <div><label for="q-msg">Your Message</label><textarea id="q-msg" name="message" required placeholder="A few lines about what you need, your timeline, and budget..."></textarea></div>
+        <button type="submit" class="btn btn-primary" style="justify-self:start;" data-emoji="💌">Send Query →</button>
+        <div class="form-status label" id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div><div class="logo" style="margin-bottom:14px;color:#fff;">VCPRYX</div><p>A digital studio designing, building, and automating since 2010 — Graphic Design, Web Development, Python Automation, and AI, under one playful roof.<br><br>Founded by <strong style="color:#fff;">Vatsal Chavda</strong>.</p></div>
+      <div><h5>Explore</h5><ul><li><a href="#services">Services</a></li><li><a href="#journey">Our Story</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#game">Play The Game</a></li></ul></div>
+      <div><h5>Studio</h5><ul><li><a href="#work">How We Work</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#ratings">Reviews</a></li><li><a href="#terms">Terms & Conditions</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="mailto:support.vcpryx@gmail.com">support.vcpryx@gmail.com</a></li><li><a href="#query">Send a Query</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <div class="fmark">VCPRYX</div>
+      <div class="foot-legal">© 2010–<span id="year"></span> VCPRYX. All Rights Reserved. All designs, code, and content on this site are the property of VCPRYX.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const PALETTE = ['#FF6B6B','#4D8DFF','#8AC926','#FFCA3A','#B084F5','#FF6FB5','#3EC9A7'];
+
+/* floating doodle background */
+(function(){
+  const box=document.getElementById('doodles');
+  const emojis=['✨','🎨','⚡','🚀','💡','🎉','🌟','🎈','⭐','🍃','🔧','💫'];
+  const count = window.innerWidth<700 ? 10 : 18;
+  for(let i=0;i<count;i++){
+    const s=document.createElement('span');
+    s.textContent=emojis[i%emojis.length];
+    s.style.left=(Math.random()*96)+'%';
+    s.style.top=(Math.random()*96)+'%';
+    s.style.fontSize=(16+Math.random()*22)+'px';
+    s.style.animationDuration=(6+Math.random()*8)+'s';
+    s.style.animationDelay=(Math.random()*5)+'s';
+    box.appendChild(s);
+  }
+})();
+
+/* live studio status (IST) + mascot */
+function updateLive(){
+  const now = new Date();
+  const istHourStr = now.toLocaleString('en-US',{timeZone:'Asia/Kolkata',hour:'2-digit',hour12:false});
+  const istHour = parseInt(istHourStr,10);
+  const clock = now.toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
+  const online = istHour >= 9 && istHour < 20;
+  const dnIcon = (istHour>=6 && istHour<18) ? '☀️' : '🌙';
+  document.getElementById('dayNight').firstChild.textContent = dnIcon + ' ';
+  document.getElementById('dnText').textContent = online ? 'Online' : 'Resting';
+  document.getElementById('dnClock').textContent = clock+' IST';
+  document.getElementById('bubble').textContent = online ? "Hi! 👋 We're online — say hello!" : "Shh, resting 😴 back by morning (IST)";
+}
+updateLive(); setInterval(updateLive, 30000);
+
+/* mascot eyes follow cursor + click bounce */
+const pupilL=document.getElementById('pupilL'), pupilR=document.getElementById('pupilR');
+window.addEventListener('mousemove', e=>{
+  const mascot=document.getElementById('mascot');
+  if(!mascot) return;
+  const r=mascot.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const dx=Math.max(-3,Math.min(3,(e.clientX-cx)/40));
+  const dy=Math.max(-3,Math.min(3,(e.clientY-cy)/40));
+  pupilL.style.transform='translate('+dx+'px,'+dy+'px)';
+  pupilR.style.transform='translate('+dx+'px,'+dy+'px)';
+});
+document.getElementById('mascot-wrap').addEventListener('click', ()=>{
+  document.getElementById('query').scrollIntoView({behavior:'smooth'});
+  const m=document.getElementById('mascot');
+  m.style.animation='none'; void m.offsetWidth; m.style.animation='';
+  for(let i=0;i<10;i++){
+    const b=document.createElement('div');
+    b.className='burst-bit'; b.textContent = ['🎉','⭐','💛','✨'][i%4];
+    const r=m.getBoundingClientRect();
+    b.style.left=(r.left+r.width/2)+'px'; b.style.top=(r.top+r.height/2)+'px';
+    document.body.appendChild(b);
+    const ang=Math.random()*Math.PI*2, dist=50+Math.random()*70;
+    b.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+Math.cos(ang)*dist+'px,'+Math.sin(ang)*dist+'px)',opacity:0}],{duration:800,easing:'cubic-bezier(.2,.8,.3,1)'});
+    setTimeout(()=>b.remove(),820);
+  }
+});
+
+/* scroll reveal */
+const revealEls = document.querySelectorAll('.reveal:not(.in)');
+const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.12});
+revealEls.forEach(el=>io.observe(el));
+
+/* count-up stats */
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const target = parseInt(el.dataset.count,10);
+  const suffix = el.dataset.suffix || '';
+  const isYear = el.dataset.format === 'year';
+  const decimal = el.dataset.decimal ? parseInt(el.dataset.decimal,10) : null;
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        let start=null; const dur=1400;
+        function step(ts){
+          if(!start) start=ts;
+          const p=Math.min((ts-start)/dur,1);
+          let display;
+          if(isYear){ display = Math.floor(2010 + (target-2010)*p); }
+          else if(decimal){ display = ((target*p)/10).toFixed(1); }
+          else{ display = Math.floor(target*p) + (p>=1?suffix:''); }
+          el.textContent = display;
+          if(p<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+        obs.unobserve(el);
+      }
+    });
+  }, {threshold:.4});
+  obs.observe(el);
+});
+
+/* mobile menu */
+const menuToggle = document.querySelector('.menu-toggle');
+const navUl = document.querySelector('nav ul');
+menuToggle.addEventListener('click', ()=>{
+  const shown = navUl.style.display === 'flex';
+  navUl.style.display = shown ? 'none' : 'flex';
+  navUl.style.cssText += shown ? '' : 'position:fixed;top:76px;left:0;right:0;background:rgba(255,255,255,0.98);flex-direction:column;padding:26px 28px;gap:20px;border-bottom:2px solid var(--ink);';
+});
+
+/* currency toggle */
+document.querySelectorAll('.price-toggle button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.price-toggle button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const cur = btn.dataset.cur;
+    document.querySelectorAll('.usd').forEach(el=> el.style.display = cur==='usd' ? 'inline' : 'none');
+    document.querySelectorAll('.inr').forEach(el=> el.style.display = cur==='inr' ? 'inline' : 'none');
+  });
+});
+
+/* accordion */
+document.querySelectorAll('.acc-item').forEach(item=>{
+  const head=item.querySelector('.acc-head'), body=item.querySelector('.acc-body');
+  head.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.acc-item.open').forEach(o=>{ o.classList.remove('open'); o.querySelector('.acc-body').style.maxHeight=null; });
+    if(!isOpen){ item.classList.add('open'); body.style.maxHeight = body.scrollHeight+'px'; }
+  });
+});
+
+/* query form -> mailto */
+const form=document.getElementById('queryForm'), status=document.getElementById('formStatus');
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const name=document.getElementById('q-name').value, email=document.getElementById('q-email').value;
+  const service=document.getElementById('q-service').value, msg=document.getElementById('q-msg').value;
+  const subject=encodeURIComponent('New Query from '+name+' — '+service);
+  const body=encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nService: '+service+'\n\nMessage:\n'+msg);
+  window.location.href='mailto:support.vcpryx@gmail.com?subject='+subject+'&body='+body;
+  status.textContent='Opening your email client…';
+});
+
+/* jelly cursor: squash/stretch based on velocity + emoji swap */
+if(window.matchMedia('(pointer:fine)').matches){
+  const jelly=document.getElementById('jelly');
+  let mx=0,my=0,px=0,py=0,lastTrail=0;
+  window.addEventListener('mousemove', e=>{
+    mx=e.clientX; my=e.clientY;
+    const now=Date.now();
+    if(now-lastTrail>60){
+      lastTrail=now;
+      const t=document.createElement('div');
+      t.className='bounce-trail';
+      t.style.left=mx+'px'; t.style.top=my+'px';
+      t.style.background=PALETTE[Math.floor(Math.random()*PALETTE.length)];
+      document.body.appendChild(t);
+      setTimeout(()=>t.remove(),560);
+    }
+  });
+  (function loop(){
+    const dx=mx-px, dy=my-py;
+    const speed=Math.min(Math.hypot(dx,dy)/6,1.6);
+    const angle=Math.atan2(dy,dx)*180/Math.PI;
+    jelly.style.transform='translate('+mx+'px,'+my+'px) translate(-50%,-50%) rotate('+angle+'deg) scale('+(1+speed*0.5)+','+(1-speed*0.22)+')';
+    px+=(mx-px)*.35; py+=(my-py)*.35;
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('[data-emoji], .plan-card, .service-card, .flex-card, .pay-card, .testi-card, .why-card, input, textarea, select, .dot, .fact').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>{ jelly.classList.add('big'); jelly.textContent = el.dataset.emoji || '👉'; });
+    el.addEventListener('mouseleave', ()=>{ jelly.classList.remove('big'); jelly.textContent=''; });
+  });
+  document.querySelectorAll('.btn').forEach(btn=>{
+    btn.addEventListener('mousemove', e=>{
+      const r=btn.getBoundingClientRect();
+      const relX=e.clientX-r.left-r.width/2, relY=e.clientY-r.top-r.height/2;
+      btn.style.transform='translate('+(relX*0.12)+'px,'+(relY*0.2)+'px)';
+    });
+    btn.addEventListener('mouseleave', ()=>{ btn.style.transform=''; });
+  });
+  document.querySelectorAll('.tilt').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r=card.getBoundingClientRect();
+      const px2=(e.clientX-r.left)/r.width-0.5, py2=(e.clientY-r.top)/r.height-0.5;
+      card.style.transform='perspective(700px) rotateY('+(px2*8)+'deg) rotateX('+(-py2*8)+'deg)';
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform='perspective(700px) rotateY(0) rotateX(0)'; });
+  });
+}
+
+/* Catch The Color mini-game */
+(function(){
+  const field=document.getElementById('gField'), scoreEl=document.getElementById('gScore'), streakEl=document.getElementById('gStreak');
+  const startBtn=document.getElementById('gStart'), msg=document.getElementById('gMsg'), bar=document.getElementById('gBar');
+  const DOT_EMOJI=['🎯','⭐','💎','🔥','🍀'];
+  let score=0, streak=0, timeLeft=20, spawnInt, timerInt, playing=false, lastClick=0;
+
+  function spawnDot(){
+    if(!playing) return;
+    const d=document.createElement('div');
+    d.className='dot';
+    d.style.background = PALETTE[Math.floor(Math.random()*PALETTE.length)];
+    d.textContent = DOT_EMOJI[Math.floor(Math.random()*DOT_EMOJI.length)];
+    const fw=field.clientWidth, fh=field.clientHeight;
+    d.style.left=(Math.random()*Math.max(fw-46,10))+'px';
+    d.style.top=(Math.random()*Math.max(fh-46,10))+'px';
+    d.addEventListener('click', ()=>{
+      const now=Date.now();
+      streak = (now-lastClick < 900) ? streak+1 : 1;
+      lastClick = now;
+      const gain = 1 + Math.floor(streak/3);
+      score += gain; scoreEl.textContent=score; streakEl.textContent=streak;
+      const fs=document.createElement('div');
+      fs.className='float-score'; fs.textContent='+'+gain;
+      fs.style.left=d.style.left; fs.style.top=d.style.top;
+      field.appendChild(fs);
+      setTimeout(()=>fs.remove(),800);
+      d.remove();
+    });
+    field.appendChild(d);
+    setTimeout(()=>{ if(d.parentNode) d.remove(); }, 1250);
+  }
+
+  function endGame(text){
+    playing=false;
+    clearInterval(spawnInt); clearInterval(timerInt);
+    field.querySelectorAll('.dot').forEach(o=>o.remove());
+    msg.style.display='flex'; msg.textContent=text;
+  }
+
+  startBtn.addEventListener('click', ()=>{
+    if(playing) return;
+    playing=true; score=0; streak=0; timeLeft=20;
+    scoreEl.textContent='0'; streakEl.textContent='0'; bar.style.width='100%';
+    msg.style.display='none';
+    spawnInt=setInterval(spawnDot, 600);
+    timerInt=setInterval(()=>{
+      timeLeft--; bar.style.width=(timeLeft/20*100)+'%';
+      if(timeLeft<=0){
+        let title = score>=24 ? 'Color Champion 🏆' : score>=16 ? 'Sharp Eye 👀' : score>=8 ? 'Getting There 🙂' : 'Warming Up 🌱';
+        endGame('Time up — Score: '+score+' — '+title);
+      }
+    }, 1000);
+  });
+})();
+</script>
+</body>
+</html>
